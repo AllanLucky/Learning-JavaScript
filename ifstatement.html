@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Grading System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>🎓 Campus Grading System</h2>
+
+    <input type="text" id="name" placeholder="Enter your name" />
+    <input type="number" id="marks" placeholder="Enter your marks (0 - 100)" />
+    <input type="number" id="attendance" placeholder="Enter attendance %" />
+
+    <button type="button" onclick="checkGrade()">Check Grade</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkGrade() {
+      const name = document.getElementById("name").value;
+      const marks = parseFloat(document.getElementById("marks").value);
+      const attendance = parseFloat(document.getElementById("attendance").value);
+      const result = document.getElementById("result");
+
+      // Input validation
+      if (isNaN(marks) || isNaN(attendance) || !name) {
+        result.textContent = "⚠️ Please fill in all fields correctly.";
+        result.style.color = "red";
+        return;
+      }
+
+      // Grade logic
+      if (marks >= 80 && attendance >= 75) {
+        result.textContent = `${name}, your grade is A (Excellent!) 🎉`;
+        result.style.color = "green";
+      } else if (marks >= 70 && attendance >= 70) {
+        result.textContent = `${name}, your grade is B (Very Good) 👍`;
+        result.style.color = "#28a745";
+      } else if (marks >= 60 && attendance >= 65) {
+        result.textContent = `${name}, your grade is C (Good Effort) 🙂`;
+        result.style.color = "blue";
+      } else if (marks >= 50 && attendance >= 60) {
+        result.textContent = `${name}, your grade is D (Fair) 😐`;
+        result.style.color = "orange";
+      } else if ((marks >= 40 && attendance >= 50) || attendance === 100) {
+        result.textContent = `${name}, your grade is E (Pass) ✅`;
+        result.style.color = "brown";
+      } else {
+        result.textContent = `${name}, you have failed the course. 😞`;
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+
+</html>

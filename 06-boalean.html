@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boolean and If Statement</title>
+</head>
+
+<body>
+
+  <script>
+    true;
+    false;
+
+    if (10 >= 16) {
+      console.log("You are eligible to vote");
+    } else {
+      console.log("You are not eligible to vote");
+
+    }
+
+    let age = 18;
+    if (age >= 18) {
+      console.log("You are eligible to vote");
+    } else {
+      console.log("You are not eligible to vote");
+
+    }
+
+    // let isStudent = true;
+    // if (isStudent) {
+    //   console.log("You are eligible for student discount");
+    // } else {
+    //   console.log("You are not eligible for student discount");
+
+    // }
+
+
+
+    if (age >= 50) {
+      console.log("You are eligible for senior citizen discount");
+    } else if (age >= 18) {
+      console.log("You are eligible for adult discount");
+    } else if (age >= 13) {
+      console.log("You are eligible for teen discount");
+    } else {
+      console.log("You are eligible for child discount");
+    }
+
+
+
+    // Ternary Operator
+    let isStudent = true;
+    let discount = isStudent ? "You are eligible for student discount" : "You are not eligible for student discount";
+    console.log(discount);
+
+
+    // Nested If Statement
+    let marks = 85;
+    if (marks >= 0 && marks <= 100) {
+      if (marks >= 90) {
+        console.log("You got A+");
+      } else if (marks >= 80) {
+        console.log("You got A");
+      } else if (marks >= 70) {
+        console.log("You got B");
+      } else if (marks >= 60) {
+        console.log("You got C");
+      } else if (marks >= 50) {
+        console.log("You got D");
+      } else {
+        console.log("You got F");
+      }
+    } else {
+      console.log("Invalid marks");
+    }
+
+    // Logical Operators
+    let hasID = true;
+    let hasTicket = false;
+    if (hasID && hasTicket) {
+      console.log("You can enter the concert");
+    } else {
+      console.log("You cannot enter the concert");
+    }
+
+    if (hasID || hasTicket) {
+      console.log("You can enter the concert");
+    } else {
+      console.log("You cannot enter the concert");
+    }
+
+    // NOT Operator
+    let isRaining = false;
+    if (!isRaining) {
+      console.log("You can go for a walk");
+    } else {
+      console.log("You cannot go for a walk");
+    }
+
+
+
+    // Example: Check if statement
+
+    // Student information
+    let studentName = "Lucky";
+    let score = 82; // Number (out of 100)
+
+    // Check grade using if, else if, and else
+    if (score >= 80) {
+      console.log(`${studentName}, you scored ${score}. Grade: A (Excellent!)`);
+    } else if (score >= 60 && score < 80) {
+      console.log(`${studentName}, you scored ${score}. Grade: B (Good job!)`);
+    } else if (score >= 40 && score < 60) {
+      console.log(`${studentName}, you scored ${score}. Grade: C (Pass)`);
+    } else {
+      console.log(`${studentName}, you scored ${score}. Grade: F (Fail)`);
+    }
+
+
+
+    // Example 2: Login Access System
+
+    let username = "Lucky";
+    let password = "12345";
+    let isAdmin = true;
+
+    // Check if user entered correct details
+    if ((username === "Lucky" && password === "12345") && isAdmin) {
+      console.log("Welcome, Admin Lucky!");
+    } else if (username === "Lucky" && password === "12345") {
+      console.log("Welcome, Lucky!");
+    } else {
+      console.log("Invalid login details. Please try again.");
+    }
+
+
+
+    // Example 3: Student Eligibility Checker
+
+
+    let studentAge = 20;
+    let hasParentalConsent = false;
+
+    // Check if student is eligible to enroll
+    if (studentAge >= 18 || (studentAge < 18 && hasParentalConsent)) {
+      console.log("You are eligible to enroll in the course.");
+    } else {
+      console.log("You are not eligible to enroll in the course.");
+    }
+
+    let isage = 20;
+    let isstudent = true;
+
+    if (isage >= 18 && isstudent) {
+      console.log("You are eligible to register.");
+    } else {
+      console.log("You are not eligible to register.");
+    }
+
+
+    // ternary operator
+    let access = (isage >= 18 && isstudent) ? "You are eligible to register." : "You are not eligible to register.";
+    console.log(access);
+
+
+    //And  operator
+
+    if (isage >= 18 && isstudent) {
+      console.log("You are eligible to register.");
+    } else {
+      console.log("You are not eligible to register.");
+    }
+
+    // Or operator
+    if (isage >= 18 || isstudent) {
+      console.log("You are eligible to register.");
+    } else {
+      console.log("You are not eligible to register.");
+    }
+
+
+
+
+
+
+
+  </script>
+
+</body>
+
+</html>

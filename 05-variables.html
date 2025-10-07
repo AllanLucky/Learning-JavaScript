@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables</title>
+</head>
+
+<body>
+
+  <script>
+    let Variable1 = 10;
+    console.log(Variable1);
+
+    let calculation = 1000 + 2000;
+    console.log(calculation);
+    console.log(2000 + calculation);
+
+    let result = calculation + 5000;
+    console.log(result);
+    let finalResult = result + 10000;
+    console.log(finalResult);
+
+    let message = "Hello, My name is John Doe";
+    console.log(message);
+
+
+    let farewellMessage = "Goodbye, teacher Jane Smith let meet you tomorrow at 10:00 AM";
+    console.log(farewellMessage);
+
+    let fullMessage = message + " " + farewellMessage;
+    console.log(fullMessage);
+
+
+    Variable1 = 21000;
+    console.log(Variable1);
+
+    Variable1 = Variable1 + 1000;
+    console.log(Variable1);
+
+    Variable1 += 1000; // This is shorthand for Variable1 = Variable1 + 1000
+    console.log(Variable1);
+
+    // const Variable2 = 5000;
+    // Variable2 = 6000; // This will cause an error because Variable2 is a constant
+    // console.log(Variable2);
+
+    var Variable3 = 3000; // 'var' is function-scoped and can be redeclared
+    Variable3 = 4000; // This is allowed
+    console.log(Variable3);
+
+    console.log(typeof Variable1); // number
+    console.log(typeof message); // string
+
+    
+  </script>
+</body>
+
+</html>

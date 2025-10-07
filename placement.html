@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUCCPS Student Placement System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e9ecef;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: white;
+      max-width: 450px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #007bff;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>🎓 KUCCPS Student Placement System</h2>
+    <p>Enter your details to check if you qualify for a course.</p>
+
+    <input type="text" id="name" placeholder="Enter your name" />
+    <input type="number" id="points" placeholder="Enter your KCSE points" />
+    <input type="number" id="cutOff" placeholder="Enter course cut-off points" />
+    <input type="number" id="slots" placeholder="Enter available slots" />
+
+    <button type="button" onclick="checkPlacement()">Check Placement</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkPlacement() {
+      const name = document.getElementById("name").value.trim();
+      const points = parseFloat(document.getElementById("points").value);
+      const cutOff = parseFloat(document.getElementById("cutOff").value);
+      const slots = parseInt(document.getElementById("slots").value);
+      const result = document.getElementById("result");
+
+      if (!name || isNaN(points) || isNaN(cutOff) || isNaN(slots)) {
+        result.textContent = "⚠️ Please fill in all fields correctly.";
+        result.style.color = "red";
+        return;
+      }
+
+      // Placement logic using if statements
+      if (points >= cutOff && slots > 0) {
+        result.textContent = `✅ Congratulations ${name}! You have been placed in your preferred course.`;
+        result.style.color = "green";
+      } else if (points < cutOff) {
+        result.textContent = `❌ Sorry ${name}, you did not meet the cut-off points.`;
+        result.style.color = "red";
+      } else if (slots === 0) {
+        result.textContent = `⚠️ Sorry ${name}, no available slots for this course.`;
+        result.style.color = "orange";
+      } else {
+        result.textContent = `ℹ️ ${name}, you were not placed. Please check your details.`;
+        result.style.color = "gray";
+      }
+    }
+  </script>
+</body>
+
+</html>
