@@ -4,15 +4,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Application</title>
+  <title>Rock Paper Scissors Game</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 60px 20px;
+      color: #333;
+    }
+
+    h2 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+
+    #resultBox {
+      margin-top: 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 50px;
+      color: #fff;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 
 <body>
-  <h2>Rock Paper Scissors</h2>
+  <h2>🎮 Rock Paper Scissors Game</h2>
 
-  <button type="button" onclick="playGame('Rock')">Rock</button>
-  <button type="button" onclick="playGame('Paper')">Paper</button>
-  <button type="button" onclick="playGame('Scissors')">Scissors</button>
+  <button type="button" onclick="playGame('Rock')">Rock ✊</button>
+  <button type="button" onclick="playGame('Paper')">Paper ✋</button>
+  <button type="button" onclick="playGame('Scissors')">Scissors ✌️</button>
+
+  <div id="resultBox">Make your move to start the game!</div>
 
   <script>
     function playGame(playerMove) {
@@ -30,20 +87,23 @@
       let result = '';
 
       if (playerMove === computerMove) {
-        result = 'It\'s a tie!';
+        result = "It's a tie!";
       } else if (
         (playerMove === 'Rock' && computerMove === 'Scissors') ||
         (playerMove === 'Paper' && computerMove === 'Rock') ||
         (playerMove === 'Scissors' && computerMove === 'Paper')
       ) {
-        result = 'You Win!';
+        result = '🎉 You Win!';
       } else {
-        result = 'You Lose!';
+        result = '😞 You Lose!';
       }
 
-      alert(`You picked ${playerMove}, computer picked ${computerMove}. ${result}`);
+      document.getElementById('resultBox').innerHTML =
+        `You picked <b>${playerMove}</b>, computer picked <b>${computerMove}</b>.<br>${result}`;
     }
   </script>
+
+  <p class="footer">Made with ❤️ using JavaScript</p>
 </body>
 
 </html>
