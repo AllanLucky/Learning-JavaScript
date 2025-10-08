@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f4f4f4;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Rock Paper Scissors Game</h2>
+
+  <button type="button" onclick="playGame('rock')">Rock</button>
+  <button type="button" onclick="playGame('paper')">Paper</button>
+  <button type="button" onclick="playGame('scissors')">Scissors</button>
+
+  <script>
+    // Create object for possible moves
+    const gameChoices = {
+      rock: '🪨 Rock',
+      paper: '📜 Paper',
+      scissors: '✂️ Scissors'
+    };
+
+    // Play function
+    function playGame(playerChoice) {
+      const choices = Object.keys(gameChoices);
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+      let result;
+
+      if (playerChoice === computerChoice) {
+        result = "It's a draw!";
+      } else if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+      ) {
+        result = "You win!";
+      } else {
+        result = "You lose!";
+      }
+
+      // Create game result object
+      const gameData = {
+        player: gameChoices[playerChoice],
+        computer: gameChoices[computerChoice],
+        result: result
+      };
+
+      // Convert to JSON string and save (simulate local storage)
+      const jsonString = JSON.stringify(gameData);
+      localStorage.setItem("lastGame", jsonString);
+
+      // Retrieve back as object
+      const savedGame = JSON.parse(localStorage.getItem("lastGame"));
+
+      // Show popup with result
+      alert(
+        `You chose: ${savedGame.player}\n` +
+        `Computer chose: ${savedGame.computer}\n\n` +
+        `${savedGame.result}`
+      );
+    }
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors (With localStorage + Popup)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background-color: #f4f4f9;
+    }
+
+    h2 {
+      color: #4a148c;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #6200ea;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #3700b3;
+    }
+
+    #scoreboard {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #4a148c;
+    }
+
+    #reset {
+      background-color: #d32f2f;
+    }
+
+    #reset:hover {
+      background-color: #b71c1c;
+    }
+
+    /* Popup Styles */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .popup-content h3 {
+      color: #4a148c;
+    }
+
+    .popup-content button {
+      background-color: #6200ea;
+      margin-top: 15px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Rock Paper Scissors Game 🎮</h2>
+
+  <button type="button" onclick="game.play('rock')">🪨 Rock</button>
+  <button type="button" onclick="game.play('paper')">📄 Paper</button>
+  <button type="button" onclick="game.play('scissors')">✂️ Scissors</button>
+  <button type="button" id="reset" onclick="game.reset()">Reset Game</button>
+
+  <div id="scoreboard"></div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <h3 id="popup-message"></h3>
+      <button type="button" onclick="game.closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const game = {
+      choices: ['rock', 'paper', 'scissors'],
+      playerScore: 0,
+      computerScore: 0,
+
+      // Load saved scores from localStorage when the game starts
+      init() {
+        const savedPlayer = localStorage.getItem('playerScore');
+        const savedComputer = localStorage.getItem('computerScore');
+
+        if (savedPlayer !== null && savedComputer !== null) {
+          this.playerScore = parseInt(savedPlayer);
+          this.computerScore = parseInt(savedComputer);
+        }
+
+        this.updateScoreboard();
+      },
+
+      getComputerChoice() {
+        const randomIndex = Math.floor(Math.random() * this.choices.length);
+        return this.choices[randomIndex];
+      },
+
+      getWinner(player, computer) {
+        if (player === computer) return "It's a tie!";
+
+        const winningCombos = {
+          rock: 'scissors',
+          paper: 'rock',
+          scissors: 'paper'
+        };
+
+        if (winningCombos[player] === computer) {
+          this.playerScore++;
+          this.saveScores();
+          return "You win! 🎉";
+        } else {
+          this.computerScore++;
+          this.saveScores();
+          return "You lose! 😢";
+        }
+      },
+
+      play(playerChoice) {
+        const computerChoice = this.getComputerChoice();
+        const resultMessage =
+          `You chose ${playerChoice} 🫵. Computer chose ${computerChoice} 💻. ${this.getWinner(playerChoice, computerChoice)}`;
+        document.getElementById("popup-message").textContent = resultMessage;
+
+        this.updateScoreboard();
+        this.showPopup();
+      },
+
+      updateScoreboard() {
+        document.getElementById("scoreboard").textContent =
+          `Score: You ${this.playerScore} - ${this.computerScore} Computer`;
+      },
+
+      saveScores() {
+        localStorage.setItem('playerScore', this.playerScore);
+        localStorage.setItem('computerScore', this.computerScore);
+      },
+
+      reset() {
+        this.playerScore = 0;
+        this.computerScore = 0;
+        localStorage.removeItem('playerScore');
+        localStorage.removeItem('computerScore');
+        this.updateScoreboard();
+        document.getElementById("popup-message").textContent = "Game has been reset!";
+        this.showPopup();
+      },
+
+      showPopup() {
+        document.getElementById("popup").style.display = "flex";
+      },
+
+      closePopup() {
+        document.getElementById("popup").style.display = "none";
+      }
+    };
+
+    // Initialize the game (load scores)
+    game.init();
+  </script>
+</body>
+
+</html>

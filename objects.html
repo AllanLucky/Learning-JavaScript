@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objects</title>
+</head>
+
+<body>
+  <script>
+    // const Product = {
+    //   name: "Laptop",
+    //   price: 1200,
+    //   description: "A high-performance laptop suitable for all your computing needs.",
+
+    // }
+
+    // console.log(Product);
+    // console.log("Product Name:", Product.name);
+    // console.log("Product Price:", Product.price);
+    // console.log("Product Description:", Product.description);
+
+    // Product.price = 1100; // Updating the price
+    // console.log("Updated Product Price:", Product.price);
+    // Product.name = "Gaming Laptop"; // Updating the name
+    // console.log("Updated Product Name:", Product.name);
+
+
+    const product2 = {
+      name: 'Smartphone',
+      price: 800,
+      'description': 'A sleek smartphone with a powerful camera and long-lasting battery.',
+      ratting: {
+        rate: 4.5,
+        count: 1200
+      },
+
+      fun: function function1() {
+        console.log("This is a function inside an object");
+      }
+
+    }
+
+    console.log(product2);
+    console.log("Product Name:", product2.name);
+    console.log("Product Price:", product2.price);
+    console.log(product2['name']);
+    console.log(product2['price']);
+    console.log(product2['description']);
+    console.log(product2.ratting.count);
+    console.log(product2['ratting']['count']);
+    console.log(product2.ratting.rate);
+    product2.fun();
+
+    console.log(JSON.stringify(product2));
+    console.log(typeof JSON.stringify(product2));
+
+
+    const jsonString = JSON.stringify(product2);
+    console.log(JSON.parse(jsonString));
+
+
+    localStorage.setItem('product', jsonString);
+
+
+
+
+
+
+  </script>
+</body>
+
+</html>
